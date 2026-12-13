@@ -1,4 +1,3 @@
-
 import type { RowDataPacket } from "mysql2";
 
 export interface IEmployeeProject extends RowDataPacket {
@@ -15,4 +14,9 @@ export interface ICreateEmployeeProject {
 
 export interface IUpdateEmployeeProject {
   HOURS_ALLOC?: number | null;
+}
+
+export interface IEmployeeProjects extends IEmployeeProject {
+  EmployeeName: string;
+  ProjectName: string;
 }

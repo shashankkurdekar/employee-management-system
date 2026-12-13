@@ -1,5 +1,6 @@
+import { RowDataPacket } from "mysql2";
 
-export interface IDepartment {
+export interface IDepartment extends RowDataPacket {
   DEPTNO: number;
   DNAME: string | null;
   LOC: string | null;

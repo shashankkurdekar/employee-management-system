@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type FormEvent, type ChangeEvent } from "react"
+import { useState, type SubmitEvent, type ChangeEvent } from "react"
 import { cn } from "@/lib/utils"
 
 import { Button } from "@/components/ui/button"
@@ -20,25 +20,29 @@ import {
 
 import { Input } from "@/components/ui/input"
 
+import { PulseLoader } from "react-spinners";
+
 interface FormData {
   email: string
   password: string
 }
 
 interface LoginFormProps extends Omit<React.ComponentProps<"div">, "onSubmit"> {
-  onSubmit: (data: FormData) => void
+  onSubmit: (data: FormData) => void,
+  formSubmitted: boolean
 }
 
 export function LoginForm({
   className,
   onSubmit,
+  formSubmitted,
   ...props
 }: LoginFormProps) {
 
   const [formData, setFormData] = useState({
     email: "",
     password: "",
-  })
+  });
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target
@@ -49,9 +53,9 @@ export function LoginForm({
     }))
   }
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    onSubmit(formData)
+  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    onSubmit(formData);
   }
 
   return (
@@ -93,12 +97,18 @@ export function LoginForm({
               </Field>
 
               <Field>
-                <Button type="submit">Login</Button>
+                {!formSubmitted ? (
+                  <Button type="submit">Login</Button>
+                ) : (
+                  <Button type="button" disabled>
+                    <PulseLoader color="#000000" size={5} />
+                  </Button>
+                )}
               </Field>
             </FieldGroup>
           </form>
         </CardContent>
       </Card>
     </div>
-  )
+  );
 }
