@@ -69,7 +69,7 @@ export function EmployeeTableBody({ empRows }: { empRows: IEmployees[] }) {
             }
           />
           <TooltipContent side="bottom">
-            <p className="text-sm">Click to Manage Department</p>
+            <p className="text-sm">Click to Manage Employee</p>
           </TooltipContent>
         </Tooltip>
       ))}
@@ -103,7 +103,7 @@ export function EmployeeProjectsTableBody({
             }
           />
           <TooltipContent side="bottom">
-            <p className="text-sm">Click to Manage Department</p>
+            <p className="text-sm">Click to Manage Employee Project</p>
           </TooltipContent>
         </Tooltip>
       ))}
@@ -139,7 +139,7 @@ export function ProjectsTableBody({
             }
           />
           <TooltipContent side="bottom">
-            <p className="text-sm">Click to Manage Department</p>
+            <p className="text-sm">Click to Manage Project</p>
           </TooltipContent>
         </Tooltip>
       ))}

@@ -31,7 +31,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    await pool.execute("INSERT INTO dept (DEPTNO, DNAME, LOC) VALUES (?, ?, ?)", [deptno, deptname, deptloc]);
+    await pool.execute("INSERT INTO dept (DEPTNO, DNAME, LOC) VALUES (?, ?, ?)", [deptno, deptname.toUpperCase(), deptloc.toUpperCase()]);
+
+    await pool.execute("UPDATE stats SET DeptCount = DeptCount + 1");
 
     return NextResponse.json("Department Created Successfully", { status: 201 });
   } catch (error) {

@@ -302,9 +302,7 @@ function Employees({ empRows }: { empRows: IEmployees[] }) {
 
         <TableContainer>
           <Table>
-            <TableCaption className="text-slate-500">
-              A list of recently joined employees.
-            </TableCaption>
+           
 
             <TableHeader>
               <TableRow className="border-slate-800 hover:bg-transparent">
@@ -357,6 +355,9 @@ function Employees({ empRows }: { empRows: IEmployees[] }) {
             )}
           </Table>
         </TableContainer>
+         <p className="text-slate-500 text-center mt-3">
+              A list of recently joined employees.
+            </p>
       </CardContent>
     </Card>
   );
@@ -382,9 +383,7 @@ function EmployeeProjects({
 
         <TableContainer>
           <Table>
-            <TableCaption className="text-slate-500">
-              A list of assigned projects to employees.
-            </TableCaption>
+            
 
             <TableHeader>
               <TableRow className="border-slate-800 hover:bg-transparent">
@@ -416,6 +415,9 @@ function EmployeeProjects({
             )}
           </Table>
         </TableContainer>
+        <p className="text-slate-500 text-center mt-3">
+              A list of assigned projects to employees.
+            </p>
       </CardContent>
     </Card>
   );
@@ -437,9 +439,7 @@ function Projects({ projectsRows }: { projectsRows: IProject[] }) {
 
         <TableContainer>
           <Table>
-            <TableCaption className="text-slate-500">
-              A list of recently added projects.
-            </TableCaption>
+            
 
             <TableHeader>
               <TableRow className="border-slate-800 hover:bg-transparent">
@@ -477,6 +477,9 @@ function Projects({ projectsRows }: { projectsRows: IProject[] }) {
             )}
           </Table>
         </TableContainer>
+        <p className="text-slate-500 text-center mt-3">
+              A list of recently added projects.
+            </p>
       </CardContent>
     </Card>
   );

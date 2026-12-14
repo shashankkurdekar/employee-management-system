@@ -153,7 +153,7 @@ const CreateDept = () => {
                       required
                       value={values.deptname}
                       onChange={(e) =>
-                        setValues({ ...values, deptname: e.target.value })
+                        setValues({ ...values, deptname: e.target.value.toUpperCase() })
                       }
                       name="deptname"
                     />
@@ -179,7 +179,7 @@ const CreateDept = () => {
                       required
                       value={values.deptloc}
                       onChange={(e) =>
-                        setValues({ ...values, deptloc: e.target.value })
+                        setValues({ ...values, deptloc: e.target.value.toUpperCase() })
                       }
                       name="deptloc"
                     />

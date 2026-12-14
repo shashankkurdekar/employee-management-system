@@ -115,25 +115,51 @@ export default function ManageDepartments() {
   };
 
   // Save edited department (frontend state only)
-  const handleUpdate = () => {
+  const handleUpdate = async () => {
     if (!selectedDepartment) return;
 
     if (!formData.DNAME.trim() || !formData.LOC.trim()) return;
 
-    setDepartmentList((prev) =>
-      prev.map((dept) =>
-        dept.DEPTNO === selectedDepartment.DEPTNO
-          ? {
-              ...dept,
-              DNAME: formData.DNAME.trim(),
-              LOC: formData.LOC.trim(),
-            }
-          : dept,
-      ),
-    );
-
-    setEditOpen(false);
-    setSelectedDepartment(null);
+    try {
+      const res = await fetch("/api/admin/dept/update", {
+        method: "PATCH",
+        body: JSON.stringify({
+          deptNo: selectedDepartment.DEPTNO,
+          dname: formData.DNAME.trim(),
+          loc: formData.LOC.trim(),
+        }),
+      });
+      if (res.ok) {
+        toast.success("Department updated successfully", {
+          duration: 3000,
+          position: "top-center",
+        });
+        setDepartmentList((prev) =>
+          prev.map((dept) =>
+            dept.DEPTNO === selectedDepartment.DEPTNO
+              ? {
+                  ...dept,
+                  DNAME: formData.DNAME.trim().toUpperCase(),
+                  LOC: formData.LOC.trim().toUpperCase(),
+                }
+              : dept,
+          ),
+        );
+        setEditOpen(false);
+        setSelectedDepartment(null);
+      } else if (res.status === 404) {
+        toast.error("Department not found", {
+          duration: 3000,
+          position: "top-center",
+        });
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error("Failed to update department", {
+        duration: 3000,
+        position: "top-center",
+      });
+    }
   };
 
   // Open delete confirmation
@@ -143,15 +169,41 @@ export default function ManageDepartments() {
   };
 
   // Delete department (frontend state only)
-  const handleDelete = () => {
+  const handleDelete = async () => {
     if (!selectedDepartment) return;
 
-    setDepartmentList((prev) =>
-      prev.filter((dept) => dept.DEPTNO !== selectedDepartment.DEPTNO),
-    );
+    try {
+      const res = await fetch("/api/admin/dept/delete", {
+        method: "DELETE",
+        body: JSON.stringify({
+          deptNo: selectedDepartment.DEPTNO,
+        }),
+      });
+      if (res.ok) {
+        toast.success("Department deleted successfully", {
+          duration: 3000,
+          position: "top-center",
+        });
+        setDepartmentList((prev) =>
+          prev.filter((dept) => dept.DEPTNO !== selectedDepartment.DEPTNO),
+        );
 
-    setDeleteOpen(false);
-    setSelectedDepartment(null);
+        setDeleteOpen(false);
+        setSelectedDepartment(null);
+      } else if (res.status === 404) {
+        toast.error("Department not found", {
+          duration: 3000,
+          position: "top-center",
+        });
+      }
+    }
+    catch (error) {
+      console.error(error);
+      toast.error("Failed to delete department", {
+        duration: 3000,
+        position: "top-center",
+      });
+    }
   };
 
   return (

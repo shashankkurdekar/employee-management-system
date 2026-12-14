@@ -155,7 +155,7 @@ export default function Navbar() {
       <div className="mt-6 border-t border-slate-800 pt-4">
         <button
           onClick={handleLogout}
-          className="flex w-full items-center gap-3 rounded-lg border border-red-500/10 bg-red-500/10 px-3 py-3 text-sm font-medium text-red-400 transition-all duration-200 hover:border-red-500/20 hover:bg-red-500/20 hover:text-red-300"
+          className="cursor-pointer flex w-full items-center gap-3 rounded-lg border border-red-500/10 bg-red-500/10 px-3 py-3 text-sm font-medium text-red-400 transition-all duration-200 hover:border-red-500/20 hover:bg-red-500/20 hover:text-red-300"
         >
           <LogOut className="size-4.5" />
           Logout
