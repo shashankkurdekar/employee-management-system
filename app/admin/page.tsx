@@ -8,7 +8,6 @@ import {
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
@@ -55,10 +54,10 @@ const Dashboard = async () => {
         "select * from dept order by deptno desc limit 5",
       ),
       pool.query<IEmployees[]>(
-        "select e.*, m.ENAME as ManagerName, d.dname as DeptName from emp e left join emp m on e.mgr = m.empno left join dept d on e.deptno = d.deptno order by empno desc limit 5",
+        "select e.empno as EMPNO, e.ename as ENAME, e.email as EMAIL, e.job as JOB, e.deptno as DEPTNO, e.mgr as MGR, e.hiredate as HIREDATE, e.sal as SAL, e.comm as COMM, e.status as STATUS, e.role as ROLE, m.ENAME as ManagerName, d.DNAME as DeptName from emp e left join emp m on e.MGR = m.EMPNO left join dept d on e.DEPTNO = d.DEPTNO order by e.EMPNO desc limit 5",
       ),
       pool.query<IEmployeeProjects[]>(
-        "select e.ename as EmployeeName, p.pname as ProjectName, ep.* from emp_projects ep inner join emp e on ep.empno = e.empno inner join projects p on ep.projid = p.projid order by ep.projid desc limit 5",
+        "select e.ename as EmployeeName, p.pname as ProjectName, ep.* from emp_projects ep inner join emp e on ep.empno = e.EMPNO inner join projects p on ep.projid = p.projid order by ep.projid desc limit 5",
       ),
       pool.query<IProject[]>(
         "select * from projects order by projid desc limit 5",
